@@ -6,16 +6,20 @@
 
 class utils_algorithm {
 private:
-  double hasil_konversi_2d_to_1d = 0.0;
+  double hasil_konversi_2d_to_1d_double = 0.0;
   double hasil_konversi_1d_to_skalar_double = 0.0;
+
+  long long hasil_konversi_2d_to_1d_long = 0;
+  long long hasil_konversi_1d_to_skalar_long = 0;
 
 public:
   utils_algorithm();
 
   // VERSI TIPE DATA DOUBLE
-  void
+  std::vector<double>
   Konversi_2d_to_1d_double(const std::vector<std::vector<double>> &x_data_2d);
-  void Konversi_1d_to_skalar_double(const std::vector<double> &x_data_1d);
+
+  double Konversi_1d_to_skalar_double(const std::vector<double> &x_data_1d);
 
   void Print_Vektor2D_double(const std::vector<std::vector<double>> &x_data_2d);
   void Print_Vektor1D_double(const std::vector<double> &x_data_1d);
