@@ -25,9 +25,9 @@ public:
   void Print_Vektor1D_double(const std::vector<double> &x_data_1d);
 
   // VERSI TIPE DATA LONG
-  void
+  std::vector<long long>
   Konversi_2d_to_1d_long(const std::vector<std::vector<long long>> &x_data_2d);
-  void Konversi_1d_to_skalar_long(const std::vector<long long> &x_data_1d);
+  long long Konversi_1d_to_skalar_long(const std::vector<long long> &x_data_1d);
 
   void
   Print_Vektor2D_long(const std::vector<std::vector<long long>> &x_data_2d);
