@@ -19,14 +19,11 @@ cleaning_data_algorithm::Perhitungan_Median(std::vector<double> &x_data) {
   int tengah = n / 2;
 
   if (n % 2 == 0) {
-    HASIL_MEDIAN = x_data[tengah] + (x_data[tengah] + 1) / 2;
-    return HASIL_MEDIAN;
-  } else {
-    HASIL_MEDIAN = x_data[tengah];
-    return HASIL_MEDIAN;
+    // HASIL_MEDIAN = (x_data[tengah - 1] + x_data[tengah]) / 2;
+    return (x_data[tengah - 1] + x_data[tengah]) / 2;
   }
-
-  return HASIL_MEDIAN;
+  // HASIL_MEDIAN = x_data[tengah];
+  return x_data[tengah];
 }
 
 void cleaning_data_algorithm::Distribusi_Klasifkasi(
@@ -129,9 +126,10 @@ void cleaning_data_algorithm::Penghapusan_Outlier(
     throw std::invalid_argument("TIDAK BOLEH KOSONG!");
   }
 
-  int ukuran_data_x = x_data.size();
+  int ukuran_data_x = x_data[0].size();
+  int ukuran_data = x_data.size();
 
-  std::cout << "DATA SEBELUM MELAKUKAN PENGHAPUSAN OUTLIER: " << ukuran_data_x
+  std::cout << "DATA SEBELUM MELAKUKAN PENGHAPUSAN OUTLIER: " << ukuran_data
             << "\n";
 
   std::vector<double> Q1_GABUNGAN(ukuran_data_x);
@@ -141,32 +139,60 @@ void cleaning_data_algorithm::Penghapusan_Outlier(
     std::vector<double> kolom_data;
 
     for (const auto &data_kolom : x_data) {
-      for (const auto &baris_data : data_kolom) {
-        kolom_data.push_back(baris_data);
-      }
+      kolom_data.push_back({data_kolom[i]});
     }
 
     long ukuran_data = kolom_data.size();
 
+    std::cout << "[DEBUG] UKURAN DATA KOLOM: " << ukuran_data << "\n";
+
     int kiri = 0;
     int kanan = ukuran_data - 1;
 
+    // std::cout << "[DEBUG] SEBELUM SORTING: \n";
+    // utils_algo.Print_Vektor1D_double(kolom_data);
+
     sorting_class.MergeSortingDouble(kolom_data, 0, kanan);
+
+    // std::cout << "[DEBUG] SESUDAH SORTING: \n";
+    // utils_algo.Print_Vektor1D_double(kolom_data);
 
     long nilai_tengah = ukuran_data / 2;
 
-    std::vector<double> Q3_ATAS(kolom_data.begin() + nilai_tengah,
+    std::vector<double> Q3_ATAS(kolom_data.begin() + nilai_tengah +
+                                    (ukuran_data % 2),
                                 kolom_data.end());
+
+    long ukuran_Q3_atas = Q3_ATAS.size();
+
+    // std::cout << "[DEBUG] UKURAN DATA Q3: " << ukuran_Q3_atas << "\n";
+    // std::cout << "[DEBUG] ISI DATA Q3: \n";
+    // utils_algo.Print_Vektor1D_double(Q3_ATAS);
 
     std::vector<double> Q1_BAWAH(kolom_data.begin(),
                                  kolom_data.begin() + nilai_tengah);
 
+    long ukuran_Q1_bawah = Q1_BAWAH.size();
+
+    // std::cout << "[DEBUG] UKURAN DATA Q1: " << ukuran_Q1_bawah << "\n";
+    // std::cout << "[DEBUG] ISI DATA Q1: \n";
+    // utils_algo.Print_Vektor1D_double(Q1_BAWAH);
+
     Q3_MED = Perhitungan_Median(Q3_ATAS);
     Q1_MED = Perhitungan_Median(Q1_BAWAH);
+
+    Q1_GABUNGAN[i] = Q1_MED;
+    Q3_GABUNGAN[i] = Q3_MED;
   }
 
-  Q1_GABUNGAN.push_back(Q1_MED);
-  Q3_GABUNGAN.push_back(Q3_MED);
+  // std::cout << "[DEBUG] Q1_GABUNGAN: \n";
+  // utils_algo.Print_Vektor1D_double(Q1_GABUNGAN);
+
+  // std::cout << "[DEBUG] Q3_GABUNGAN: \n";
+  // utils_algo.Print_Vektor1D_double(Q3_GABUNGAN);
+
+  // Q1_GABUNGAN.push_back(Q1_MED);
+  // Q3_GABUNGAN.push_back(Q3_MED);
 
   std::vector<double> IQR(ukuran_data_x);
   std::vector<double> Q1_(ukuran_data_x);
@@ -178,10 +204,20 @@ void cleaning_data_algorithm::Penghapusan_Outlier(
     Q3_[i] = Q3_GABUNGAN[i] + 1.5 * IQR[i];
   }
 
+  // std::cout << "[DEBUG] Q3_: \n";
+  // utils_algo.Print_Vektor1D_double(Q3_);
+
+  // std::cout << "[DEBUG] Q1_: \n";
+  // utils_algo.Print_Vektor1D_double(Q1_);
+
   auto penghapusan_outlier = std::remove_if(
       x_data.begin(), x_data.end(), [&](const std::vector<double> data) {
-        return data[0] < Q1_[0] || data[0] > Q3_[0] || data[1] < Q1_[1] ||
-               data[1] > Q3_[1] || data[2] < Q1_[2] || data[2] > Q3_[2];
+        for (int i = 0; i < data.size(); ++i) {
+          if (data[i] < Q1_[i] || data[i] > Q3_[i]) {
+            return true;
+          }
+        }
+        return false;
       });
 
   x_data.erase(penghapusan_outlier, x_data.end());

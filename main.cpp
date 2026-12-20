@@ -3,6 +3,7 @@
 #include "include/membaca_csv.hpp"
 #include "include/pembagian_data_pelatihan.hpp"
 #include "include/preprocessing_data.hpp"
+#include "include/sorting_algorithm.hpp"
 #include "include/utils.hpp"
 
 // BAGIAN IMPORT STANDARD LIBARY
@@ -14,6 +15,21 @@
 // BISA DIIMPELEMNTASI FULL.
 
 int main() {
+  // TESTING SORTING ALGORTIMA
+  std::vector<double> data_testing = {3, 5, 2, 9, 1};
+  int ukuran_data_testing = data_testing.size();
+
+  utils_algorithm utils_algo;
+
+  std::cout << "[TESTING] SEBELUM SORTING: ";
+  utils_algo.Print_Vektor1D_double(data_testing);
+
+  Sorting sort_algo;
+  sort_algo.MergeSortingDouble(data_testing, 0, ukuran_data_testing - 1);
+
+  std::cout << "[TESTING] SESUDAH SORTING: ";
+  utils_algo.Print_Vektor1D_double(data_testing);
+
   // MENYIAPKAN FILE CSV
   std::ifstream file_csv("/home/nvoinxv/Documents/KNN_FROM_SCRATCH_CPP/"
                          "dataset_klasifikasi_3_kelas_250_baris.csv");
@@ -48,8 +64,6 @@ int main() {
   std::cin >> pemilihan_mode;
 
   algo_read_csv.hasil_read_csv(x_data, y_data, jumlah_sample, pemilihan_mode);
-
-  utils_algorithm utils_algo;
 
   // MELAKUKAN PENGECEKAN DATA!
   // PERTAMA-TAMA MELIHAT DISTRIBUSI DATA:

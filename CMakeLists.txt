@@ -11,6 +11,7 @@ add_executable(${PROJECT_NAME}
     src/cleaning_data_algorithm.cpp
     src/pembagian_data_pelatihan.cpp
     src/sorting_algorithm.cpp
+    src/preprocessing_data.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE 

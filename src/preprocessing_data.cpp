@@ -25,11 +25,15 @@ void Preprocessing_Algortihm::standard_scaling(
     nilai_rata_rata += kolom_data[i] / ukuran_data;
   }
 
+  std::cout << "[DEBUG] NILAI_RATA_RATA: " << nilai_rata_rata << "\n";
+
   for (int i = 0; i < ukuran_data; ++i) {
     double perkalian_ =
         (kolom_data[i] - nilai_rata_rata) * (kolom_data[i] * nilai_rata_rata);
-    standar_deviasi = std::sqrt(++perkalian_);
+    standar_deviasi = std::sqrt(perkalian_);
   }
+
+  std::cout << "[DEBUG] STANDAR_DEVIASI: " << standar_deviasi << "\n";
 
   double z_score = 0.0;
 
