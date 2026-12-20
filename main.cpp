@@ -2,6 +2,7 @@
 #include "include/cleaning_data.hpp"
 #include "include/membaca_csv.hpp"
 #include "include/pembagian_data_pelatihan.hpp"
+#include "include/preprocessing_data.hpp"
 #include "include/utils.hpp"
 
 // BAGIAN IMPORT STANDARD LIBARY
@@ -48,12 +49,41 @@ int main() {
 
   algo_read_csv.hasil_read_csv(x_data, y_data, jumlah_sample, pemilihan_mode);
 
-  // IMPLEMENTASI PADA DATA X_TRAIN, Y_TRAIN,
-  // Y_TEST, DAN X_TEST. KITA MENGGUNAKAN PEMBAGIAN
-  // 80% UNTUK PELATIHAN DAN 20% TESTING DATA.
-  train_test_data pembagian_data;
+  utils_algorithm utils_algo;
 
+  // MELAKUKAN PENGECEKAN DATA!
+  // PERTAMA-TAMA MELIHAT DISTRIBUSI DATA:
+  cleaning_data_algorithm clean_data_algo;
+
+  clean_data_algo.Distribusi_Klasifkasi(y_data);
+
+  // MELIHAT, APAKAH ADA DATA YANG MENGANDUNG NAN?
+  clean_data_algo.Pengecekan_Nan_Value(x_data, y_data);
+
+  // MELAKUKAN PENGHAPUSAN OUTLIER DATA.
+  clean_data_algo.Penghapusan_Outlier(x_data);
+
+  // MELAKUKAN PREPROCESSING DATA.
+  Preprocessing_Algortihm preprocess;
+  preprocess.standard_scaling(x_data);
+
+  // MENAMPILKAN HASIL SCALING:
+  std::cout << "MENAMPILKAN 20 DATA HASIL SCALING: \n";
+  for (int i = 0; i < 20; ++i) {
+    for (int j = 0; j < 20; ++j) {
+      std::cout << x_data[i][j] << " ";
+    }
+
+    std::cout << "\n";
+  }
+
+  std::cout << "\n";
+
+  // IMPLEMENTASI PADA TRAIN TEST!
+  // KITA MENGGUNAKAN 80% UNTUK PELATIHAN
+  // DAN 20% UNTUK TESTING.
   split_train_test_algorithm split_train_test;
+  train_test_data pembagian_data;
 
   double jumlah_data_latihan = 0.8;
   double jumlah_data_test = 0.2;
@@ -61,18 +91,11 @@ int main() {
   pembagian_data = split_train_test.fit(x_data, y_data, jumlah_data_latihan,
                                         jumlah_data_test);
 
-  // MENAMPILKAN DARI SETIAP DATA X_TRAIN HINGGA Y_TEST.
-  utils_algorithm utils_algo;
+  // MENAMPILKAN SETIAP DATA X_TRAIN HINGGA Y_TEST.
   utils_algo.print_train_test(pembagian_data);
 
-  // MENAMPILKAN UKURAN DARI DATA X_TRAIN HINGGA Y_TEST.
+  // MENAMPILKAN UKURAN DATA DARI X_TRAIN HINGGA Y_TEST.
   utils_algo.ukuran_train_test(pembagian_data);
-
-  // MELAKUKAN PENGECEKAN DATA!
-  // PERTAMA-TAMA MELIHAT DISTRIBUSI DATA:
-  cleaning_data_algorithm clean_data_algo;
-
-  clean_data_algo.Distribusi_Klasifkasi(y_data);
 
   return 0;
 }

@@ -1,4 +1,5 @@
 #include "../include/cleaning_data.hpp"
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 #include <type_traits>
@@ -96,38 +97,95 @@ void cleaning_data_algorithm::Pengecekan_Nan_Value(
     std::vector<std::vector<double>> &x_data, std::vector<long long> &y_data) {
   int ukuran_data = x_data.size();
 
-  if (ukuran_data == 0 && y_data.size()) {
-    throw std::invalid_argument("UKURAN HARUS SAMA!");
-  }
-
   int tampungan_nilai_x_nan = 0;
   int tampungan_nilai_y_nan = 0;
 
-  for (int i = 0; i < ukuran_data; ++i) {
-    int kiri = i;
-    int kanan = utils_algo.Nilai_Min_Long_Long(i + 1, ukuran_data - 1);
-
-    while (kiri < kanan) {
-      if (std::isnan(x_data[kiri][kanan])) {
-        std::cout << "NILAI X_DATA NAN KETEMU: " << x_data[kiri][kanan] << "\n";
-        tampungan_nilai_x_nan = x_data[kiri][kanan];
+  for (int i = 0; i < x_data.size(); ++i) {
+    for (int j = 0; j < x_data[i].size(); ++j) {
+      if (std::isnan(x_data[i][j])) {
+        tampungan_nilai_x_nan = x_data[i][j];
+        ++tampungan_nilai_x_nan;
       }
+    }
+  }
 
-      if (std::isnan(y_data[kiri])) {
-        std::cout << "NILAI Y_DATA NAN KETEMU: " << y_data[kiri] << "\n";
-        tampungan_nilai_y_nan = y_data[kiri];
-      } else {
-        std::cout << "NILAI Y_DATA NAN KETEMU: " << y_data[kanan] << "\n";
-        tampungan_nilai_y_nan = y_data[kanan];
-      }
-
-      ++kiri;
-      --kanan;
+  for (int i = 0; i < y_data.size(); ++i) {
+    if (std::isnan(y_data[i])) {
+      tampungan_nilai_y_nan = y_data[i];
+      ++tampungan_nilai_y_nan;
     }
   }
 
   std::cout << "TOTAL NILAI X_DATA MEMILIKI NAN: " << tampungan_nilai_x_nan
             << "\n";
+
   std::cout << "TOTAL NILAI Y_DATA MEMILIKI NAN: " << tampungan_nilai_y_nan
             << "\n";
+}
+
+void cleaning_data_algorithm::Penghapusan_Outlier(
+    std::vector<std::vector<double>> &x_data) {
+  if (x_data.empty()) {
+    throw std::invalid_argument("TIDAK BOLEH KOSONG!");
+  }
+
+  int ukuran_data_x = x_data.size();
+
+  std::cout << "DATA SEBELUM MELAKUKAN PENGHAPUSAN OUTLIER: " << ukuran_data_x
+            << "\n";
+
+  std::vector<double> Q1_GABUNGAN(ukuran_data_x);
+  std::vector<double> Q3_GABUNGAN(ukuran_data_x);
+
+  for (int i = 0; i < ukuran_data_x; ++i) {
+    std::vector<double> kolom_data;
+
+    for (const auto &data_kolom : x_data) {
+      for (const auto &baris_data : data_kolom) {
+        kolom_data.push_back(baris_data);
+      }
+    }
+
+    long ukuran_data = kolom_data.size();
+
+    int kiri = 0;
+    int kanan = ukuran_data - 1;
+
+    sorting_class.MergeSortingDouble(kolom_data, 0, kanan);
+
+    long nilai_tengah = ukuran_data / 2;
+
+    std::vector<double> Q3_ATAS(kolom_data.begin() + nilai_tengah,
+                                kolom_data.end());
+
+    std::vector<double> Q1_BAWAH(kolom_data.begin(),
+                                 kolom_data.begin() + nilai_tengah);
+
+    Q3_MED = Perhitungan_Median(Q3_ATAS);
+    Q1_MED = Perhitungan_Median(Q1_BAWAH);
+  }
+
+  Q1_GABUNGAN.push_back(Q1_MED);
+  Q3_GABUNGAN.push_back(Q3_MED);
+
+  std::vector<double> IQR(ukuran_data_x);
+  std::vector<double> Q1_(ukuran_data_x);
+  std::vector<double> Q3_(ukuran_data_x);
+
+  for (int i = 0; i < ukuran_data_x; ++i) {
+    IQR[i] = Q3_GABUNGAN[i] - Q1_GABUNGAN[i];
+    Q1_[i] = Q1_GABUNGAN[i] - 1.5 * IQR[i];
+    Q3_[i] = Q3_GABUNGAN[i] + 1.5 * IQR[i];
+  }
+
+  auto penghapusan_outlier = std::remove_if(
+      x_data.begin(), x_data.end(), [&](const std::vector<double> data) {
+        return data[0] < Q1_[0] || data[0] > Q3_[0] || data[1] < Q1_[1] ||
+               data[1] > Q3_[1] || data[2] < Q1_[2] || data[2] > Q3_[2];
+      });
+
+  x_data.erase(penghapusan_outlier, x_data.end());
+
+  std::cout << "UKURAN DATA SETELAH MELAKUKAN PENGHAPUSAN OUTLIER: "
+            << x_data.size() << "\n";
 }
