@@ -14,10 +14,9 @@ private:
   int i = 0;
   int j = 0;
 
-  std::vector<double> data_kiri;
-  std::vector<double> data_kanan;
-
 public:
+  Sorting();
+
   void Merge_Vector_Double(std::vector<double> &data, int kiri, int tengah,
                            int kanan);
   void MergeSortingDouble(std::vector<double> &data, int kiri, int kanan);

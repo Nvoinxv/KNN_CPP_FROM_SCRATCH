@@ -39,6 +39,13 @@ public:
   // TIPE DATA UNTUK SPLIT TRAINING
   // DAN SETERUSNYA.
   void print_train_test(train_test_data &data_);
+
+  // MEMBUAT FUNGSI NILAI MAX DAN MIN
+  double Nilai_Max_Double(double a, double b);
+  double Nilai_Min_Double(double a, double b);
+
+  long long Nilai_Max_Long_Long(long long a, long long b);
+  long long Nilai_Min_Long_Long(long long a, long long b);
 };
 
 #endif // !UTILS_HPP

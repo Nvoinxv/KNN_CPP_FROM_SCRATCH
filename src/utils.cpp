@@ -146,3 +146,51 @@ void utils_algorithm::print_train_test(train_test_data &data_) {
   }
   std::cout << "\n";
 }
+
+double utils_algorithm::Nilai_Max_Double(double a, double b) {
+  double hasil = 0;
+
+  if (a > b) {
+    hasil = a;
+  } else {
+    hasil = b;
+  }
+
+  return hasil;
+}
+
+double utils_algorithm::Nilai_Min_Double(double a, double b) {
+  double hasil = 0;
+
+  if (a < b) {
+    hasil = a;
+  } else {
+    hasil = b;
+  }
+
+  return hasil;
+}
+
+long long utils_algorithm::Nilai_Max_Long_Long(long long a, long long b) {
+  long long hasil = 0;
+
+  if (a > b) {
+    hasil = a;
+  } else {
+    hasil = b;
+  }
+
+  return hasil;
+}
+
+long long utils_algorithm::Nilai_Min_Long_Long(long long a, long long b) {
+  long long hasil = 0;
+
+  if (a < b) {
+    hasil = a;
+  } else {
+    hasil = b;
+  }
+
+  return hasil;
+}
