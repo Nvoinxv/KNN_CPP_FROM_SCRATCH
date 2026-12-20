@@ -1,5 +1,6 @@
-#include "utils.hpp"
+#include "../include/utils.hpp"
 #include <iostream>
+#include <iterator>
 #include <stdexcept>
 #include <vector>
 
@@ -25,8 +26,8 @@ std::vector<double> utils_algorithm::Konversi_2d_to_1d_double(
   return hasil_1d;
 }
 
-double
-utils_algorithm::Konversi_1d_to_skalar(const std::vector<double> &x_data_1d) {
+double utils_algorithm::Konversi_1d_to_skalar_double(
+    const std::vector<double> &x_data_1d) {
   for (const auto &baris_data : x_data_1d) {
     hasil_konversi_1d_to_skalar_double = baris_data;
   }
@@ -70,7 +71,7 @@ std::vector<long long> utils_algorithm::Konversi_2d_to_1d_long(
   return hasil_konversi;
 }
 
-long long utils_algorithm::Konversi_1d_to_skalar(
+long long utils_algorithm::Konversi_1d_to_skalar_long(
     const std::vector<long long> &x_data_1d) {
   for (const auto &baris_data : x_data_1d) {
     hasil_konversi_1d_to_skalar_long = baris_data;
@@ -98,5 +99,50 @@ void utils_algorithm::Print_Vektor1D_long(
     std::cout << x_data_1d[i] << " ";
   }
 
+  std::cout << "\n";
+}
+
+// VERSI TIPE DATA YANG STRUCT
+// DENGAN TRAIN_TEST_DATA.
+void utils_algorithm::print_train_test(train_test_data &data_) {
+  // VERSI X_TRAIN.
+  std::cout << "INPUT X_TRAIN: ";
+
+  for (int i = 0; i < data_.x_train.size(); ++i) {
+    for (int j = 0; j < data_.x_train[i].size(); ++j) {
+      std::cout << data_.x_train[i][j] << " ";
+    }
+    std::cout << "\n";
+  }
+
+  std::cout << "\n";
+
+  // VERSI X_TEST
+  std::cout << "INPUT X_TEST: ";
+
+  for (int i = 0; i < data_.x_test.size(); ++i) {
+    for (int j = 0; j < data_.x_test[i].size(); ++j) {
+      std::cout << data_.x_test[i][j] << " ";
+    }
+
+    std::cout << "\n";
+  }
+
+  std::cout << "\n";
+
+  // VERSI Y_TRAIN
+  std::cout << "INPUT Y_TRAIN: ";
+
+  for (int i = 0; i < data_.y_train.size(); ++i) {
+    std::cout << data_.y_train[i] << " ";
+  }
+  std::cout << "\n";
+
+  // VERSI Y_TEST
+  std::cout << "INPUT Y_TEST: ";
+
+  for (int i = 0; i < data_.y_test.size(); ++i) {
+    std::cout << data_.y_test[i] << " ";
+  }
   std::cout << "\n";
 }

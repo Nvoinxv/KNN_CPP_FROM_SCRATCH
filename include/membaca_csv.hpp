@@ -23,11 +23,10 @@ private:
   std::string baris;
   std::string kolom;
 
-  std::stringstream mendapatkan_mentahan_csv;
-
   double features_1 = 0.0;
   double features_2 = 0.0;
   double features_3 = 0.0;
+  double features_4 = 0.0;
 
   long long prediction = 0;
 

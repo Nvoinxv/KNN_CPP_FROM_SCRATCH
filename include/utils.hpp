@@ -4,6 +4,8 @@
 #include <iostream>
 #include <vector>
 
+#include "pembagian_data_pelatihan.hpp"
+
 class utils_algorithm {
 private:
   double hasil_konversi_2d_to_1d_double = 0.0;
@@ -36,6 +38,7 @@ public:
   // KITA TAMBAHKAN BAGIAN STRUCT
   // TIPE DATA UNTUK SPLIT TRAINING
   // DAN SETERUSNYA.
+  void print_train_test(train_test_data &data_);
 };
 
 #endif // !UTILS_HPP
