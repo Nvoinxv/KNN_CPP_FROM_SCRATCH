@@ -1,5 +1,7 @@
 // BAGIAN IMPORT FILE MODULAR
+#include "include/cleaning_data.hpp"
 #include "include/membaca_csv.hpp"
+#include "include/pembagian_data_pelatihan.hpp"
 #include "include/utils.hpp"
 
 // BAGIAN IMPORT STANDARD LIBARY
@@ -45,6 +47,32 @@ int main() {
   std::cin >> pemilihan_mode;
 
   algo_read_csv.hasil_read_csv(x_data, y_data, jumlah_sample, pemilihan_mode);
+
+  // IMPLEMENTASI PADA DATA X_TRAIN, Y_TRAIN,
+  // Y_TEST, DAN X_TEST. KITA MENGGUNAKAN PEMBAGIAN
+  // 80% UNTUK PELATIHAN DAN 20% TESTING DATA.
+  train_test_data pembagian_data;
+
+  split_train_test_algorithm split_train_test;
+
+  double jumlah_data_latihan = 0.8;
+  double jumlah_data_test = 0.2;
+
+  pembagian_data = split_train_test.fit(x_data, y_data, jumlah_data_latihan,
+                                        jumlah_data_test);
+
+  // MENAMPILKAN DARI SETIAP DATA X_TRAIN HINGGA Y_TEST.
+  utils_algorithm utils_algo;
+  utils_algo.print_train_test(pembagian_data);
+
+  // MENAMPILKAN UKURAN DARI DATA X_TRAIN HINGGA Y_TEST.
+  utils_algo.ukuran_train_test(pembagian_data);
+
+  // MELAKUKAN PENGECEKAN DATA!
+  // PERTAMA-TAMA MELIHAT DISTRIBUSI DATA:
+  cleaning_data_algorithm clean_data_algo;
+
+  clean_data_algo.Distribusi_Klasifkasi(y_data);
 
   return 0;
 }

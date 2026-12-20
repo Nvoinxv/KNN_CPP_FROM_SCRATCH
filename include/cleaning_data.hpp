@@ -17,9 +17,9 @@ private:
 
   double HASIL_MEDIAN = 0.0;
 
-  long long kelas_0 = 0;
-  long long kelas_1 = 0;
-  long long kelas_2 = 0;
+  std::vector<long long> kelas_0;
+  std::vector<long long> kelas_1;
+  std::vector<long long> kelas_2;
 
   utils_algorithm utils_algo;
 

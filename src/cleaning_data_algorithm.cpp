@@ -4,8 +4,8 @@
 #include <type_traits>
 
 cleaning_data_algorithm::cleaning_data_algorithm()
-    : sorting_class(), Q1_MED(0.0), Q3_MED(0.0), HASIL_MEDIAN(0.0), kelas_0(0),
-      kelas_1(0), kelas_2(0), utils_algo() {}
+    : sorting_class(), Q1_MED(0.0), Q3_MED(0.0), HASIL_MEDIAN(0.0), kelas_0(),
+      kelas_1(), kelas_2(), utils_algo() {}
 
 double
 cleaning_data_algorithm::Perhitungan_Median(std::vector<double> &x_data) {
@@ -38,25 +38,42 @@ void cleaning_data_algorithm::Distribusi_Klasifkasi(
 
   for (int i = 0; i < n; ++i) {
     if (y_data[i] == 0) {
-      kelas_0 = y_data[i];
+      kelas_0.push_back({y_data[i]});
     }
 
     if (y_data[i] == 1) {
-      kelas_1 = y_data[i];
+      kelas_1.push_back({y_data[i]});
     }
 
     if (y_data[i] == 2) {
-      kelas_2 = y_data[i];
+      kelas_2.push_back({y_data[i]});
     }
   }
 
   std::cout << "BERIKUT INFORMASI DISTRIBUSI KLASIFIKASI\n";
 
-  std::cout << "KELAS 0: " << kelas_0 << "\n";
-  std::cout << "KELAS 1: " << kelas_1 << "\n";
-  std::cout << "KELAS 2: " << kelas_2 << "\n";
+  std::cout << "KELAS 0: ";
+  utils_algo.Print_Vektor1D_long(kelas_0);
 
-  long long hasil_perbedaan_distribusi = kelas_2 - kelas_1 - kelas_0;
+  std::cout << "KELAS 1: ";
+  utils_algo.Print_Vektor1D_long(kelas_1);
+
+  std::cout << "KELAS 2: ";
+  utils_algo.Print_Vektor1D_long(kelas_2);
+
+  long long ukuran_kelas_0 = kelas_0.size();
+  long long ukuran_kelas_1 = kelas_1.size();
+  long long ukuran_kelas_2 = kelas_2.size();
+
+  std::cout << "UKURAN KELAS 0: " << ukuran_kelas_0 << "\n";
+  std::cout << "UKURAN KELAS 1: " << ukuran_kelas_1 << "\n";
+  std::cout << "UKURAN KELAS 2: " << ukuran_kelas_2 << "\n";
+
+  long long hasil_perbedaan_distribusi = 0;
+
+  if (ukuran_kelas_1 == ukuran_kelas_2) {
+    hasil_perbedaan_distribusi = ukuran_kelas_0 - ukuran_kelas_1;
+  }
 
   std::cout << "HASIL PERBEDAAN DISTRIBUSI: " << hasil_perbedaan_distribusi
             << "\n";
@@ -70,6 +87,8 @@ void cleaning_data_algorithm::Distribusi_Klasifkasi(
     std::cout << "NORMAL\n";
   } else if (hasil_perbedaan_distribusi >= 16) {
     std::cout << "TIDAK NORMAL\n";
+  } else {
+    throw std::invalid_argument("DI BAWAH NOL TIDAK VALID!");
   }
 }
 

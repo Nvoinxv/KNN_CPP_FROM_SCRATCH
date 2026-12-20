@@ -106,7 +106,7 @@ void utils_algorithm::Print_Vektor1D_long(
 // DENGAN TRAIN_TEST_DATA.
 void utils_algorithm::print_train_test(train_test_data &data_) {
   // VERSI X_TRAIN.
-  std::cout << "INPUT X_TRAIN: ";
+  std::cout << "INPUT X_TRAIN: " << "\n";
 
   for (int i = 0; i < data_.x_train.size(); ++i) {
     for (int j = 0; j < data_.x_train[i].size(); ++j) {
@@ -118,7 +118,7 @@ void utils_algorithm::print_train_test(train_test_data &data_) {
   std::cout << "\n";
 
   // VERSI X_TEST
-  std::cout << "INPUT X_TEST: ";
+  std::cout << "INPUT X_TEST: " << "\n";
 
   for (int i = 0; i < data_.x_test.size(); ++i) {
     for (int j = 0; j < data_.x_test[i].size(); ++j) {
@@ -131,7 +131,7 @@ void utils_algorithm::print_train_test(train_test_data &data_) {
   std::cout << "\n";
 
   // VERSI Y_TRAIN
-  std::cout << "INPUT Y_TRAIN: ";
+  std::cout << "INPUT Y_TRAIN: " << "\n";
 
   for (int i = 0; i < data_.y_train.size(); ++i) {
     std::cout << data_.y_train[i] << " ";
@@ -139,12 +139,25 @@ void utils_algorithm::print_train_test(train_test_data &data_) {
   std::cout << "\n";
 
   // VERSI Y_TEST
-  std::cout << "INPUT Y_TEST: ";
+  std::cout << "INPUT Y_TEST: " << "\n";
 
   for (int i = 0; i < data_.y_test.size(); ++i) {
     std::cout << data_.y_test[i] << " ";
   }
   std::cout << "\n";
+}
+
+void utils_algorithm::ukuran_train_test(train_test_data &data_) {
+  long long ukuran_x_train = data_.x_train.size();
+  long long ukuran_x_test = data_.x_test.size();
+
+  long long ukuran_y_train = data_.y_train.size();
+  long long ukuran_y_test = data_.y_test.size();
+
+  std::cout << "UKURAN X_TRAIN: " << ukuran_x_train << "\n";
+  std::cout << "UKURAN X_TEST: " << ukuran_x_test << "\n";
+  std::cout << "UKURAN Y_TRAIN: " << ukuran_y_train << "\n";
+  std::cout << "UKURAN Y_TEST: " << ukuran_y_test << "\n";
 }
 
 double utils_algorithm::Nilai_Max_Double(double a, double b) {

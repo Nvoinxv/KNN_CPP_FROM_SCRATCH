@@ -6,7 +6,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(${PROJECT_NAME} 
     main.cpp
-    src/membaca_csv.cpp 
+    src/membaca_csv.cpp
+    src/utils.cpp
+    src/cleaning_data_algorithm.cpp
+    src/pembagian_data_pelatihan.cpp
+    src/sorting_algorithm.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE 
