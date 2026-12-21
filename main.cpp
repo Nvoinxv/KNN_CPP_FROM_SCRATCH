@@ -126,11 +126,12 @@ int main() {
   // IMPLEMENTASI PADA MODEL ALGORTIMA KNN
   Algoritma_KNN algo_knn;
 
-  int k = 5;
+  int k = 50;
 
-  std::vector<long long> y_pred_knn =
-      algo_knn.prediksi_x_test(pembagian_data.x_test[0], pembagian_data.x_train,
-                               pembagian_data.y_train, k);
+  std::vector<long long> y_pred_knn;
+
+  y_pred_knn = algo_knn.prediksi_x_test(
+      pembagian_data.x_test, pembagian_data.x_train, pembagian_data.y_train, k);
 
   // MELAKUKAN PRINT PADA HASIL Y_PRED_KNN
   std::cout << "HASIL PREDIKSI ALGORITMA KNN: \n";
@@ -151,10 +152,10 @@ int main() {
 
   std::cout << "INFORMASI EVALUASI MODEL KNN KLASIFIKASI\n";
 
-  std::cout << "AKURASI MODEL KNN: " << akurasi_model_knn << "\n";
-  std::cout << "RECALL MODEL KNN: " << recall_model_knn << "\n";
-  std::cout << "PRECISION MODEL KNN: " << precision_model_knn << "\n";
-  std::cout << "F1 SCORE MODEL KNN: " << f1_socre_model_knn << "\n";
+  std::cout << "AKURASI MODEL KNN: " << akurasi_model_knn << "%" << "\n";
+  std::cout << "RECALL MODEL KNN: " << recall_model_knn << "%" << "\n";
+  std::cout << "PRECISION MODEL KNN: " << precision_model_knn << "%" << "\n";
+  std::cout << "F1 SCORE MODEL KNN: " << f1_socre_model_knn << "%" << "\n";
 
   // Compair Jawaban antar y_pred dan y_actual
   std::cout << "COMPAIR Y_PRED DAN Y_ACTUAL SEKITAR 20 SAMPLE\n";
@@ -163,10 +164,16 @@ int main() {
     throw std::invalid_argument("TIDAK BOLEH KOSONG");
   }
 
-  for (int i = 0; i < y_pred_knn.size(); ++i) {
+  for (int i = 0; i < 20; ++i) {
     std::cout << "Y_PRED: " << y_pred_knn[i] << " VS "
               << "Y_TEST: " << pembagian_data.y_test[i] << "\n";
   }
+
+  double akurasi_perbedaan_model_knn =
+      metrics_algo.AKURASI_SAMPLE(y_pred_knn, pembagian_data.y_test);
+
+  std::cout << "AKURASI PERBEDAAN Y_PRED DAN Y_TEST: "
+            << akurasi_perbedaan_model_knn << "%" << "\n";
 
   return 0;
 }

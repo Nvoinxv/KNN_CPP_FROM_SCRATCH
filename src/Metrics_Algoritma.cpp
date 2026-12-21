@@ -13,17 +13,14 @@ double Metrics_Algorithm::PERHITUNGAN_TP(std::vector<long long> &y_pred,
   for (int i = 0; i < y_pred.size(); ++i) {
     // BAGIAN TRUE POSITIF ATAU TP
     if (y_pred[i] == CLASS_TARGET_0 && y_test[i] == CLASS_TARGET_0) {
-      TP_0 = y_pred[i];
       ++TP_0;
     }
 
     if (y_pred[i] == CLASS_TARGET_1 && y_test[i] == CLASS_TARGET_1) {
-      TP_1 = y_pred[i];
       ++TP_1;
     }
 
     if (y_pred[i] == CLASS_TARGET_2 && y_test[i] == CLASS_TARGET_2) {
-      TP_2 = y_pred[i];
       ++TP_2;
     }
 
@@ -39,17 +36,14 @@ double Metrics_Algorithm::PERHITUNGAN_TN(std::vector<long long> &y_pred,
 
   for (int i = 0; i < y_pred.size(); ++i) {
     if (y_pred[i] != CLASS_TARGET_0 && y_test[i] != CLASS_TARGET_0) {
-      TN_0 = y_pred[i];
       ++TN_0;
     }
 
     if (y_pred[i] != CLASS_TARGET_1 && y_test[i] != CLASS_TARGET_1) {
-      TN_1 = y_pred[i];
       ++TN_1;
     }
 
     if (y_pred[i] != CLASS_TARGET_2 && y_test[i] != CLASS_TARGET_2) {
-      TN_2 = y_pred[i];
       ++TN_2;
     }
   }
@@ -65,17 +59,14 @@ double Metrics_Algorithm::PERHITUNGAN_FP(std::vector<long long> &y_pred,
 
   for (int i = 0; i < y_pred.size(); ++i) {
     if (y_pred[i] == CLASS_TARGET_0 && y_test[i] != CLASS_TARGET_0) {
-      FP_0 = y_pred[i];
       ++FP_0;
     }
 
     if (y_pred[i] == CLASS_TARGET_1 && y_test[i] != CLASS_TARGET_1) {
-      FP_1 = y_pred[i];
       ++FP_1;
     }
 
     if (y_pred[i] == CLASS_TARGET_2 && y_test[i] != CLASS_TARGET_2) {
-      FP_2 = y_pred[i];
       ++FP_2;
     }
   }
@@ -91,17 +82,14 @@ double Metrics_Algorithm::PERHITUNGAN_FN(std::vector<long long> &y_pred,
 
   for (int i = 0; i < y_pred.size(); ++i) {
     if (y_pred[i] != CLASS_TARGET_0 && y_test[i] == CLASS_TARGET_0) {
-      FN_0 = y_pred[i];
       ++FN_0;
     }
 
     if (y_pred[i] != CLASS_TARGET_1 && y_test[i] == CLASS_TARGET_1) {
-      FN_1 = y_pred[i];
       ++FN_1;
     }
 
     if (y_pred[i] != CLASS_TARGET_2 && y_test[i] == CLASS_TARGET_2) {
-      FN_2 = y_pred[i];
       ++FN_2;
     }
   }
@@ -127,7 +115,8 @@ double Metrics_Algorithm::AKURASI(std::vector<long long> &y_pred,
     throw std::invalid_argument("TIDAK BISA DIBAGI DENGAN NOL!");
   }
 
-  hasil_perhitungan_akurasi = perhitungan_TP + perhitungan_TN / (penyebut);
+  hasil_perhitungan_akurasi =
+      ((perhitungan_TP + perhitungan_TN) / (penyebut)) * 100;
 
   return hasil_perhitungan_akurasi;
 }
@@ -145,7 +134,7 @@ double Metrics_Algorithm::RECALL(std::vector<long long> &y_pred,
     throw std::invalid_argument("TIDAK BISA DIBAGI DENGAN NOL!");
   }
 
-  hasil_perhitungan_recall = perhitungan_TP / penyebut;
+  hasil_perhitungan_recall = (perhitungan_TP / penyebut) * 100;
 
   return hasil_perhitungan_recall;
 }
@@ -159,13 +148,13 @@ double Metrics_Algorithm::PRECISION(std::vector<long long> &y_pred,
 
   double penyebut = perhitungan_TP + perhitungan_FP;
 
-  std::cout << "[DEBUG] HASIL PERHITUNGAN PENYEBUT: " << penyebut << "\n";
+  // std::cout << "[DEBUG] HASIL PERHITUNGAN PENYEBUT: " << penyebut << "\n";
 
   if (penyebut == 0.0) {
     throw std::invalid_argument("TIDAK BISA DIBAGI DENGAN NOL!");
   }
 
-  hasil_perhitungan_precision = perhitungan_TP / penyebut;
+  hasil_perhitungan_precision = (perhitungan_TP / penyebut) * 100;
 
   return hasil_perhitungan_precision;
 }
@@ -184,7 +173,29 @@ double Metrics_Algorithm::F1_SCORE(std::vector<long long> &y_pred,
     throw std::invalid_argument("TIDAK BISA DIBAGI DENGAN NOL!");
   }
 
-  hasil_f1_score = 2 * (pembilang / penyebut);
-
+  double finl_ = (2 * (pembilang / penyebut));
+  hasil_f1_score = finl_ * 100;
   return hasil_f1_score;
+}
+
+double Metrics_Algorithm::AKURASI_SAMPLE(std::vector<long long> &y_pred,
+                                         std::vector<long long> &y_test) {
+  if (y_pred.empty() && y_test.empty()) {
+    throw std::invalid_argument("TIDAK BOLEH KOSONG");
+  }
+
+  double hasil_perhitungan_ = 0.0;
+
+  int ukuran_data = y_pred.size();
+
+  double penjumlahan_ = 0.0;
+
+  for (int i = 0; i < y_pred.size(); ++i) {
+    if (y_pred[i] == y_test[i]) {
+      penjumlahan_ += y_pred[i];
+    }
+    hasil_perhitungan_ = (penjumlahan_ / ukuran_data) * 100;
+  }
+
+  return hasil_perhitungan_;
 }

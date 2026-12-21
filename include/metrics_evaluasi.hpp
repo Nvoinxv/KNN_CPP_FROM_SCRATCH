@@ -50,6 +50,9 @@ public:
 
   double F1_SCORE(std::vector<long long> &y_pred,
                   std::vector<long long> &y_test);
+
+  double AKURASI_SAMPLE(std::vector<long long> &y_pred,
+                        std::vector<long long> &y_test);
 };
 
 #endif

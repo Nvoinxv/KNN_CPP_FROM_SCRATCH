@@ -21,7 +21,7 @@ public:
                                    std::vector<long long> &y_train, int &k);
 
   std::vector<long long>
-  prediksi_x_test(std::vector<double> &x_test,
+  prediksi_x_test(std::vector<std::vector<double>> &x_test,
                   std::vector<std::vector<double>> &x_train,
                   std::vector<long long> &y_train, int &k);
 };
