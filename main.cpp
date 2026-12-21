@@ -1,12 +1,15 @@
 // BAGIAN IMPORT FILE MODULAR
 #include "include/cleaning_data.hpp"
 #include "include/data_voting_knn.hpp"
+#include "include/kfold_algorithm.hpp"
 #include "include/knn_algorithm.hpp"
 #include "include/membaca_csv.hpp"
+#include "include/metrics_evaluasi.hpp";
 #include "include/pembagian_data_pelatihan.hpp"
 #include "include/preprocessing_data.hpp"
 #include "include/sorting_algorithm.hpp"
 #include "include/utils.hpp"
+#include <stdexcept>
 
 // BAGIAN IMPORT STANDARD LIBARY
 #include <algorithm>
@@ -125,13 +128,45 @@ int main() {
 
   int k = 5;
 
-  std::vector<data_voting_knn> y_pred_knn =
-      algo_knn.fit(pembagian_data.x_train, pembagian_data.x_test[0],
-                   pembagian_data.y_train, k);
+  std::vector<long long> y_pred_knn =
+      algo_knn.prediksi_x_test(pembagian_data.x_test[0], pembagian_data.x_train,
+                               pembagian_data.y_train, k);
 
   // MELAKUKAN PRINT PADA HASIL Y_PRED_KNN
   std::cout << "HASIL PREDIKSI ALGORITMA KNN: \n";
-  utils_algo.print_data_voting(y_pred_knn);
+  // utils_algo.print_data_voting(y_pred_knn);
+  utils_algo.Print_Vektor1D_long(y_pred_knn);
+
+  // MELAKUKAN METRICS EVAULASI
+  Metrics_Algorithm metrics_algo;
+
+  double akurasi_model_knn =
+      metrics_algo.AKURASI(y_pred_knn, pembagian_data.y_test);
+  double recall_model_knn =
+      metrics_algo.RECALL(y_pred_knn, pembagian_data.y_test);
+  double precision_model_knn =
+      metrics_algo.PRECISION(y_pred_knn, pembagian_data.y_test);
+  double f1_socre_model_knn =
+      metrics_algo.F1_SCORE(y_pred_knn, pembagian_data.y_test);
+
+  std::cout << "INFORMASI EVALUASI MODEL KNN KLASIFIKASI\n";
+
+  std::cout << "AKURASI MODEL KNN: " << akurasi_model_knn << "\n";
+  std::cout << "RECALL MODEL KNN: " << recall_model_knn << "\n";
+  std::cout << "PRECISION MODEL KNN: " << precision_model_knn << "\n";
+  std::cout << "F1 SCORE MODEL KNN: " << f1_socre_model_knn << "\n";
+
+  // Compair Jawaban antar y_pred dan y_actual
+  std::cout << "COMPAIR Y_PRED DAN Y_ACTUAL SEKITAR 20 SAMPLE\n";
+
+  if (y_pred_knn.empty()) {
+    throw std::invalid_argument("TIDAK BOLEH KOSONG");
+  }
+
+  for (int i = 0; i < y_pred_knn.size(); ++i) {
+    std::cout << "Y_PRED: " << y_pred_knn[i] << " VS "
+              << "Y_TEST: " << pembagian_data.y_test[i] << "\n";
+  }
 
   return 0;
 }

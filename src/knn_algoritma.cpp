@@ -1,4 +1,5 @@
 #include "../include/knn_algorithm.hpp"
+#include <stdexcept>
 
 Algoritma_KNN::Algoritma_KNN() : sorting() {}
 
@@ -43,4 +44,25 @@ Algoritma_KNN::fit(std::vector<std::vector<double>> &x_train,
             << "\n";
 
   return final_prediction;
+}
+
+std::vector<long long>
+Algoritma_KNN::prediksi_x_test(std::vector<double> &x_test,
+                               std::vector<std::vector<double>> &x_train,
+                               std::vector<long long> &y_train, int &k) {
+  if (x_test.empty()) {
+    throw std::invalid_argument("TIDAK BOLEH KOSONG!");
+  }
+
+  std::vector<long long> hasil_prediksi_tampungan(x_test.size());
+
+  std::cout << "[DEBUG] UKURAN VARIABEL hasil_prediksi_tampungan: "
+            << hasil_prediksi_tampungan.size() << "\n";
+
+  for (int i = 0; x_test.size(); ++i) {
+    std::vector<data_voting_knn> model_knn = fit(x_train, x_test, y_train, k);
+    hasil_prediksi_tampungan[i] = model_knn[i].kelas;
+  }
+
+  return hasil_prediksi_tampungan;
 }

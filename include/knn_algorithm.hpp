@@ -19,5 +19,10 @@ public:
   std::vector<data_voting_knn> fit(std::vector<std::vector<double>> &x_train,
                                    std::vector<double> &x_test,
                                    std::vector<long long> &y_train, int &k);
+
+  std::vector<long long>
+  prediksi_x_test(std::vector<double> &x_test,
+                  std::vector<std::vector<double>> &x_train,
+                  std::vector<long long> &y_train, int &k);
 };
 #endif // !KNN_ALGORITHM_HPP

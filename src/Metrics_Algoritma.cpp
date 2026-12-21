@@ -115,10 +115,10 @@ double Metrics_Algorithm::AKURASI(std::vector<long long> &y_pred,
                                   std::vector<long long> &y_test) {
   double hasil_perhitungan_akurasi = 0.0;
 
-  double perhitungan_TP = PERHITUNGAN_TN(y_pred, y_test);
+  double perhitungan_TP = PERHITUNGAN_TP(y_pred, y_test);
   double perhitungan_TN = PERHITUNGAN_TN(y_pred, y_test);
   double perhitungan_FN = PERHITUNGAN_FN(y_pred, y_test);
-  double perhitungan_FP = PERHITUNGAN_FN(y_pred, y_test);
+  double perhitungan_FP = PERHITUNGAN_FP(y_pred, y_test);
 
   double penyebut =
       perhitungan_TN + perhitungan_TP + perhitungan_FN + perhitungan_FP;
@@ -137,7 +137,7 @@ double Metrics_Algorithm::RECALL(std::vector<long long> &y_pred,
   double hasil_perhitungan_recall = 0.0;
 
   double perhitungan_TP = PERHITUNGAN_TP(y_pred, y_test);
-  double perhitungan_FN = PERHITUNGAN_FP(y_pred, y_test);
+  double perhitungan_FN = PERHITUNGAN_FN(y_pred, y_test);
 
   double penyebut = perhitungan_TP + perhitungan_FN;
 
@@ -154,16 +154,18 @@ double Metrics_Algorithm::PRECISION(std::vector<long long> &y_pred,
                                     std::vector<long long> &y_test) {
   double hasil_perhitungan_precision = 0.0;
 
-  double perhitungan_TN = PERHITUNGAN_TP(y_pred, y_test);
-  double perhitungan_FN = PERHITUNGAN_FN(y_pred, y_test);
+  double perhitungan_TP = PERHITUNGAN_TP(y_pred, y_test);
+  double perhitungan_FP = PERHITUNGAN_FP(y_pred, y_test);
 
-  double penyebut = perhitungan_TN - perhitungan_FN;
+  double penyebut = perhitungan_TP + perhitungan_FP;
+
+  std::cout << "[DEBUG] HASIL PERHITUNGAN PENYEBUT: " << penyebut << "\n";
 
   if (penyebut == 0.0) {
     throw std::invalid_argument("TIDAK BISA DIBAGI DENGAN NOL!");
   }
 
-  hasil_perhitungan_precision = perhitungan_TN / penyebut;
+  hasil_perhitungan_precision = perhitungan_TP / penyebut;
 
   return hasil_perhitungan_precision;
 }
