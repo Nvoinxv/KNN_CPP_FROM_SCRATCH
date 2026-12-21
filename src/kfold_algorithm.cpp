@@ -6,7 +6,7 @@ Kfold::Kfold()
       y_train(), y_test() {}
 
 double Kfold::fit(std::vector<std::vector<double>> &x_data,
-                  std::vector<double> &y_data, int &n_split) {
+                  std::vector<long long> &y_data, int &n_split) {
 
   for (auto &baris_data : x_data) {
     n_sample += baris_data.size();
@@ -40,14 +40,8 @@ double Kfold::fit(std::vector<std::vector<double>> &x_data,
 
     int k = 5;
 
-    std::vector<data_voting_knn> hasil_ =
-        knn.fit(x_train, x_test[i], y_train, k);
-
-    std::vector<long long> y_pred;
-
-    for (int i = 0; i < hasil_.size(); ++i) {
-      y_pred.push_back(hasil_[i].kelas);
-    }
+    std::vector<long long> y_pred =
+        knn.prediksi_x_test(x_train, x_test, y_train, k);
 
     double akurasi_model_ = metrics.AKURASI(y_pred, y_test);
 

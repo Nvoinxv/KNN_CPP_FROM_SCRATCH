@@ -40,8 +40,8 @@ Algoritma_KNN::fit(std::vector<std::vector<double>> &x_train,
 
   int ukuran_final_prediction = final_prediction.size();
 
-  std::cout << "[DEBUG] FINAL PRECITION SIZE: " << ukuran_final_prediction
-            << "\n";
+  // std::cout << "[DEBUG] FINAL PRECITION SIZE: " << ukuran_final_prediction
+  //  << "\n";
 
   return final_prediction;
 }

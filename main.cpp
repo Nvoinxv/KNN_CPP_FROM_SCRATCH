@@ -175,5 +175,14 @@ int main() {
   std::cout << "AKURASI PERBEDAAN Y_PRED DAN Y_TEST: "
             << akurasi_perbedaan_model_knn << "%" << "\n";
 
+  // TESTING KFOLD ALGORTIMA
+  // BIAR UJI COBA SAJA!
+  Kfold kfold;
+
+  int n_split = 10;
+
+  double hasil_kfold = kfold.fit(x_data, y_data, n_split);
+
+  std::cout << "HASIL AKURASI RATA-RATA KFOLD: " << hasil_kfold << "%" << "\n";
   return 0;
 }

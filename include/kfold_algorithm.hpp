@@ -24,7 +24,7 @@ public:
   Kfold();
 
   double fit(std::vector<std::vector<double>> &x_data,
-             std::vector<double> &y_data, int &n_split);
+             std::vector<long long> &y_data, int &n_split);
 };
 
 #endif
