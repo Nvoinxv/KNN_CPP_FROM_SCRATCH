@@ -4,7 +4,7 @@
 #include <iostream>
 #include <vector>
 
-#include "knn_algorithm.hpp"
+#include "data_voting_knn.hpp"
 #include "pembagian_data_pelatihan.hpp"
 
 class Sorting {

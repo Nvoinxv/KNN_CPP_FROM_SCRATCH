@@ -1,5 +1,7 @@
 // BAGIAN IMPORT FILE MODULAR
 #include "include/cleaning_data.hpp"
+#include "include/data_voting_knn.hpp"
+#include "include/knn_algorithm.hpp"
 #include "include/membaca_csv.hpp"
 #include "include/pembagian_data_pelatihan.hpp"
 #include "include/preprocessing_data.hpp"
@@ -7,8 +9,10 @@
 #include "include/utils.hpp"
 
 // BAGIAN IMPORT STANDARD LIBARY
+#include <algorithm>
 #include <fstream>
 #include <iostream>
+#include <vector>
 
 // KITA MEMBUAT FUNGSI PENGUJIAN
 // PADA SETIAP PERHITUNGAN AGAR
@@ -83,8 +87,13 @@ int main() {
 
   // MENAMPILKAN HASIL SCALING:
   std::cout << "MENAMPILKAN 20 DATA HASIL SCALING: \n";
-  for (int i = 0; i < 20; ++i) {
-    for (int j = 0; j < 20; ++j) {
+  long long max_baris = utils_algo.Nilai_Min_Long_Long(20, x_data.size());
+
+  for (long long i = 0; i < max_baris; ++i) {
+
+    long long max_kolom = utils_algo.Nilai_Min_Long_Long(20, x_data[i].size());
+
+    for (long long j = 0; j < max_kolom; ++j) {
       std::cout << x_data[i][j] << " ";
     }
 
@@ -110,6 +119,19 @@ int main() {
 
   // MENAMPILKAN UKURAN DATA DARI X_TRAIN HINGGA Y_TEST.
   utils_algo.ukuran_train_test(pembagian_data);
+
+  // IMPLEMENTASI PADA MODEL ALGORTIMA KNN
+  Algoritma_KNN algo_knn;
+
+  int k = 5;
+
+  std::vector<data_voting_knn> y_pred_knn =
+      algo_knn.fit(pembagian_data.x_train, pembagian_data.x_test[0],
+                   pembagian_data.y_train, k);
+
+  // MELAKUKAN PRINT PADA HASIL Y_PRED_KNN
+  std::cout << "HASIL PREDIKSI ALGORITMA KNN: \n";
+  utils_algo.print_data_voting(y_pred_knn);
 
   return 0;
 }

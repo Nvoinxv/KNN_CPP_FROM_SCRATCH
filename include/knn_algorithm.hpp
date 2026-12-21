@@ -6,12 +6,8 @@
 #include <stdexcept>
 #include <vector>
 
+#include "data_voting_knn.hpp"
 #include "sorting_algorithm.hpp"
-
-struct data_voting_knn {
-  double jarak;
-  long kelas;
-};
 
 class Algoritma_KNN {
 private:

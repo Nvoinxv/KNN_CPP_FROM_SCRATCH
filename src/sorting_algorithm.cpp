@@ -65,7 +65,7 @@ void Sorting::MergeSortingDouble(std::vector<double> &data, int kiri,
 void Sorting::Merge_Vector_knn(std::vector<data_voting_knn> &data, int kiri,
                                int tengah, int kanan) {
   n1 = tengah - kiri + 1;
-  n2 = kanan - kiri;
+  n2 = kanan - tengah;
 
   std::vector<data_voting_knn> kiri_data(n1);
   std::vector<data_voting_knn> kanan_data(n2);
@@ -83,7 +83,7 @@ void Sorting::Merge_Vector_knn(std::vector<data_voting_knn> &data, int kiri,
   int k = kiri;
 
   while (i < n1 && j < n2) {
-    if (kiri_data[i].jarak <= kanan_data[j].jarak) {
+    if (kiri_data[i].jarak < kanan_data[j].jarak) {
       data[k] = kiri_data[i];
       ++i;
     } else {

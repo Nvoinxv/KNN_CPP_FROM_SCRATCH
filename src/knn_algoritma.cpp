@@ -10,11 +10,15 @@ Algoritma_KNN::fit(std::vector<std::vector<double>> &x_train,
   std::vector<data_voting_knn> hasil_jarak_final;
 
   for (int i = 0; i < x_train.size(); ++i) {
-    for (int j = 0; j < x_train[i].size(); ++j) {
-      double pengurangan_ =
-          (x_train[i][j] - x_test[i]) * (x_train[i][j] - x_test[i]);
 
-      hasil_perhitungan_jarak = std::sqrt(pengurangan_);
+    double jumlah_kuadrat = 0.0;
+
+    for (int j = 0; j < x_train[i].size(); ++j) {
+      double pengurangan_ = (x_train[i][j] - x_test[j]);
+
+      jumlah_kuadrat += pengurangan_ * pengurangan_;
+
+      hasil_perhitungan_jarak = std::sqrt(jumlah_kuadrat);
       hasil_jarak_final.push_back({hasil_perhitungan_jarak, y_train[i]});
     }
   }
@@ -27,10 +31,10 @@ Algoritma_KNN::fit(std::vector<std::vector<double>> &x_train,
   double hasil_tedekat = 0.0;
 
   std::vector<data_voting_knn> final_prediction;
+  final_prediction.reserve(k);
 
   for (int i = 0; i < k; ++i) {
-    hasil_tedekat = hasil_jarak_final[i].jarak;
-    final_prediction.push_back({hasil_tedekat, y_train[i]});
+    final_prediction.push_back(hasil_jarak_final[i]);
   }
 
   int ukuran_final_prediction = final_prediction.size();

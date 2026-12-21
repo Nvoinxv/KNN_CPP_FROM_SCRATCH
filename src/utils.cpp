@@ -207,3 +207,29 @@ long long utils_algorithm::Nilai_Min_Long_Long(long long a, long long b) {
 
   return hasil;
 }
+
+void utils_algorithm::print_data_voting(std::vector<data_voting_knn> &data_) {
+  int ukuran_data_voting = data_.size();
+
+  std::cout << "DATA JARAK: \n";
+
+  for (int i = 0; i < ukuran_data_voting; ++i) {
+    std::cout << data_[i].jarak << " ";
+  }
+
+  std::cout << "\n";
+
+  std::cout << "DATA KELAS: \n";
+
+  for (int i = 0; i < ukuran_data_voting; ++i) {
+    std::cout << data_[i].kelas << " ";
+  }
+
+  std::cout << "\n";
+}
+
+void utils_algorithm::ukuran_data_voting(std::vector<data_voting_knn> &data_) {
+  int ukuran_data_voting = data_.size();
+
+  std::cout << "UKURAN DATA VOTING: " << ukuran_data_voting << "\n";
+}

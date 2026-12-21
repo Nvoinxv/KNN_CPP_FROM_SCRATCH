@@ -4,6 +4,7 @@
 #include <iostream>
 #include <vector>
 
+#include "data_voting_knn.hpp"
 #include "pembagian_data_pelatihan.hpp"
 
 class utils_algorithm {
@@ -47,6 +48,11 @@ public:
 
   long long Nilai_Max_Long_Long(long long a, long long b);
   long long Nilai_Min_Long_Long(long long a, long long b);
+
+  // MENAMBAHKAN PRINT DARI BAGIAN STRUCT
+  // DATA VOTING KNN DAN JUGA UKURAN VEKTOR.
+  void print_data_voting(std::vector<data_voting_knn> &data_);
+  void ukuran_data_voting(std::vector<data_voting_knn> &data_);
 };
 
 #endif // !UTILS_HPP
